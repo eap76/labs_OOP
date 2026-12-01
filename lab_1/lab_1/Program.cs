@@ -81,6 +81,27 @@ namespace lab_1
 
 			PauseConsole();
 
+			// 4. Демонстрация ввода и вывода
+			Console.WriteLine("\n4. Демонстрация ввода с клавиатуры");
+
+			Person consolePerson = Person.ReadFromConsole();
+
+			Console.WriteLine("\nВы ввели:");
+			consolePerson.PrintToConsole();
+
+			PauseConsole();
+
+			// 5. Демонстрация генерации случайных людей
+			Console.WriteLine("\n5. Генерация случайных людей:");
+
+			for (int i = 0; i < 5; i++)
+			{
+				Person randomPerson = Person.GetRandomPerson();
+				randomPerson.PrintToConsole();
+			}
+
+			PauseConsole();
+
 			Console.WriteLine("\nПрограмма завершена. Нажмите любую клавишу для выхода...");
 			Console.ReadKey();
 		}

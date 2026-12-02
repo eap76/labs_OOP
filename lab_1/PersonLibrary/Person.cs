@@ -16,6 +16,19 @@
 		/// Максимально допустимый возраст
 		/// </summary>
 		public const int MaxAge = 100;
+
+		/// <summary>
+		/// Проверка на кириллицу
+		/// </summary>
+		private const string RussianPattern =
+			@"^[а-яА-ЯёЁ]+(?:[\s-][а-яА-ЯёЁ]+)*$";
+
+		/// <summary>
+		/// Проверка на латиницу
+		/// </summary>
+		private const string EnglishPattern =
+			@"^[a-zA-Z]+(?:[\s-][a-zA-Z]+)*$";
+
 		private string _firstName;
 		private string _lastName;
 		private int _age;
@@ -47,6 +60,12 @@
 		public string FirstName
 		{
 			get { return _firstName; }
+			set
+			{
+				string formattedName = ValidateAndFormat(value, "Имя");
+				CheckLanguage(formattedName, _lastName);
+				_firstName = formattedName;
+			}
 		}
 
 		/// <summary>
@@ -55,6 +74,12 @@
 		public string LastName
 		{
 			get { return _lastName; }
+			set
+			{
+				string formattedSurname = ValidateAndFormat(value, "Фамилия");
+				CheckLanguage(_firstName, formattedSurname);
+				_lastName = formattedSurname;
+			}
 		}
 
 		/// <summary>
@@ -63,6 +88,15 @@
 		public int Age
 		{
 			get { return _age; }
+			set
+			{
+				if (value < MinAge || value > MaxAge)
+				{
+					throw new ArgumentOutOfRangeException(nameof(value),
+						$"Возраст должен быть в диапазоне от {MinAge} до {MaxAge}.");
+				}
+				_age = value;
+			}
 		}
 
 		/// <summary>
@@ -71,6 +105,7 @@
 		public Gender Gender
 		{
 			get { return _gender; }
+			set { _gender = value; }
 		}
 
 		/// <summary>
@@ -79,23 +114,87 @@
 		/// <returns>Новый объект</returns>
 		public static Person ReadFromConsole()
 		{
-			Console.Write("Введите имя: ");
-			string firstName = Console.ReadLine();
+			Person person = new Person();
 
-			Console.Write("Введите фамилию: ");
-			string lastName = Console.ReadLine();
+			// Ввод имени с проверкой
+			while (true)
+			{
+				Console.Write("Введите имя: ");
+				try
+				{
+					person.FirstName = Console.ReadLine();
+					break;
+				}
+				catch (ArgumentException exception)
+				{
+					Console.WriteLine($"Ошибка: {exception.Message}");
+				}
+			}
 
-			Console.Write("Введите возраст: ");
-			int age = int.Parse(Console.ReadLine());
+			// Ввод фамилии с проверкой
+			while (true)
+			{
+				Console.Write("Введите фамилию: ");
+				try
+				{
+					person.LastName = Console.ReadLine();
+					break;
+				}
+				catch (ArgumentException exception)
+				{
+					Console.WriteLine($"Ошибка: {exception.Message}");
+				}
+			}
 
-			Console.Write("Введите пол (М - мужской, Ж - женский): ");
-			string genderInput = Console.ReadLine();
+			// Ввод возраста с проверкой
+			while (true)
+			{
+				Console.Write($"Введите возраст (от {MinAge} до {MaxAge}): ");
+				string input = Console.ReadLine();
 
-			// Приводим к верхнему регистру
-			Gender gender = genderInput.ToUpper() == "М"
-				? Gender.Male : Gender.Female;
+				// Защита от ввода букв
+				if (int.TryParse(input, out int age))
+				{
+					try
+					{
+						person.Age = age;
+						break;
+					}
+					catch (ArgumentOutOfRangeException exception)
+					{
+						// Защита от отрицательного или слишком большого возраста
+						Console.WriteLine($"Ошибка: {exception.Message}");
+					}
+				}
+				else
+				{
+					Console.WriteLine("Ошибка: возраст должен быть числом.");
+				}
+			}
 
-			return new Person(firstName, lastName, age, gender);
+			// Ввод пола
+			while (true)
+			{
+				Console.Write("Введите пол (М - мужской, Ж - женский): ");
+				string input = Console.ReadLine()?.ToUpper();
+
+				if (input == "М")
+				{
+					person.Gender = Gender.Male;
+					break;
+				}
+				else if (input == "Ж")
+				{
+					person.Gender = Gender.Female;
+					break;
+				}
+				else
+				{
+					Console.WriteLine("Ошибка: введите 'М' или 'Ж'.");
+				}
+			}
+
+			return person;
 		}
 
 		/// <summary>

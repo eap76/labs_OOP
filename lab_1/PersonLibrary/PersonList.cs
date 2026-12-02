@@ -97,7 +97,8 @@
 			_persons[_count] = null; // Обнуляем последнюю ячейку массива
 
 			// Уменьшаем массив, если элементов стало меньше 1/4 от вместимости
-			if (_persons.Length > DefaultCapacity && _count < _persons.Length / 4)
+			if (_persons.Length > DefaultCapacity && 
+				_count < _persons.Length / 4)
 			{
 				ResizeArray(_persons.Length / GrowthFactor);
 			}
@@ -166,7 +167,7 @@
 
 			Person[] newArray = new Person[newCapacity];
 
-			// Копируем только реальные элементы (до _count)
+			// Копируем элементы (до _count)
 			for (int i = 0; i < _count; i++)
 			{
 				newArray[i] = _persons[i];

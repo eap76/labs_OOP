@@ -18,7 +18,7 @@ namespace lab_1.PersonLibrary
 		/// <summary>
 		/// Максимально допустимый возраст
 		/// </summary>
-		public const int MaxAge = 100;
+		public const int MaxAge = 101;
 
 		/// <summary>
 		/// Проверка на кириллицу
@@ -58,10 +58,10 @@ namespace lab_1.PersonLibrary
 		/// <param name="gender">Пол человека</param>
 		public Person(string firstName, string lastName, int age, Gender gender)
 		{
-			_firstName = firstName;
-			_lastName = lastName;
-			_age = age;
-			_gender = gender;
+			FirstName = firstName;
+			LastName = lastName;
+			Age = age;
+			Gender = gender;
 		}
 
 		/// <summary>

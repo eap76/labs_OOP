@@ -47,7 +47,8 @@ namespace lab_1
 			Console.WriteLine("\n3d. Копирование человека из Списка 1 в Список 2");
 			Person personToCopy = list1.GetAt(1); // Берем второго (Анну)
 			list2.Add(personToCopy);
-			Console.WriteLine($"Скопирован: {personToCopy.FirstName} {personToCopy.LastName}");
+			Console.WriteLine($"Скопирован: {personToCopy.FirstName} " +
+				$"{personToCopy.LastName}");
 			Console.WriteLine("Проверка: этот же человек есть в обоих списках:");
 			
 			Console.WriteLine("\nСписок 1:");
@@ -61,8 +62,10 @@ namespace lab_1
 			// 3e. Удаляем второго человека из первого списка
 			Console.WriteLine("\n3e. Удаление второго человека из Списка 1");
 			list1.Remove(personToCopy);
-			Console.WriteLine($"Удален из Списка 1: {personToCopy.FirstName} {personToCopy.LastName}");
-			Console.WriteLine("Проверка: удаление из первого списка не удалило его во втором.");
+			Console.WriteLine($"Удален из Списка 1: " +
+				$" {personToCopy.FirstName} {personToCopy.LastName}");
+			Console.WriteLine("Проверка: удаление из первого списка " +
+				"не удалило его во втором.");
 			
 			Console.WriteLine("\nСписок 1 после удаления:");
 			PrintList(list1);
@@ -75,7 +78,8 @@ namespace lab_1
 			// 3f. Очищаем второй список
 			Console.WriteLine("\n3f. Очистка Списка 2");
 			list2.Clear();
-			Console.WriteLine($"Количество элементов в Списке 2 после очистки: {list2.Count}");
+			Console.WriteLine($"Количество элементов в Списке 2 " +
+				"после очистки: {list2.Count}");
 			Console.WriteLine("\nСписок 2 после очистки:");
 			PrintList(list2);
 

@@ -1,0 +1,13 @@
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\bin\Debug\net10.0\PersonLibrary.deps.json
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\bin\Debug\net10.0\PersonLibrary.dll
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\bin\Debug\net10.0\PersonLibrary.pdb
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\PersonLibrary.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\PersonLibrary.AssemblyInfoInputs.cache
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\PersonLibrary.AssemblyInfo.cs
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\PersonLibrary.csproj.CoreCompileInputs.cache
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\PersonLibrary.sourcelink.json
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\PersonLibrary.dll
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\refint\PersonLibrary.dll
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\PersonLibrary.pdb
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\ref\PersonLibrary.dll
+C:\Users\Admin\source\repos\labs_OOP\lab_1\PersonLibrary\obj\Debug\net10.0\PersonLi.9E17CBF8.Up2Date

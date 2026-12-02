@@ -1,11 +1,30 @@
 {
   "version": 4,
   "targets": {
-    "net10.0": {}
+    "net10.0": {
+      "PersonLibrary/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/PersonLibrary.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PersonLibrary.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "PersonLibrary/1.0.0": {
+      "type": "project",
+      "path": "../PersonLibrary/PersonLibrary.csproj",
+      "msbuildProject": "../PersonLibrary/PersonLibrary.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0": []
+    "net10.0": [
+      "PersonLibrary >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "C:\\Users\\Admin\\.nuget\\packages\\": {},
@@ -39,7 +58,11 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\Admin\\source\\repos\\labs_OOP\\lab_1\\PersonLibrary\\PersonLibrary.csproj": {
+              "projectPath": "C:\\Users\\Admin\\source\\repos\\labs_OOP\\lab_1\\PersonLibrary\\PersonLibrary.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

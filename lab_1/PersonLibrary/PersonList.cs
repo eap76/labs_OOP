@@ -44,7 +44,7 @@
 		{
 			if (person == null)
 			{
-				throw new ArgumentNullException(nameof(person), 
+				throw new ArgumentNullException(nameof(person),
 					"Человек не может быть null.");
 			}
 
@@ -62,7 +62,7 @@
 		/// Удаляет человека из списка
 		/// </summary>
 		/// <param name="person">Человек, которого нужно удалить</param>
-		/// <returns>true, если удаление прошло успешно; иначе false</returns>
+		/// <returns>true, если удаление прошло успешно иначе false</returns>
 		public bool Remove(Person person)
 		{
 			int index = IndexOf(person);
@@ -97,7 +97,7 @@
 			_persons[_count] = null; // Обнуляем последнюю ячейку массива
 
 			// Уменьшаем массив, если элементов стало меньше 1/4 от вместимости
-			if (_persons.Length > DefaultCapacity && 
+			if (_persons.Length > DefaultCapacity &&
 				_count < _persons.Length / 4)
 			{
 				ResizeArray(_persons.Length / GrowthFactor);

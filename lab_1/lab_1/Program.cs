@@ -49,7 +49,7 @@ namespace lab_1
 			Console.WriteLine($"Скопирован: {personToCopy.FirstName} " +
 				$"{personToCopy.LastName}");
 			Console.WriteLine("Проверка: этот же человек есть в обоих списках:");
-			
+
 			Console.WriteLine("\nСписок 1:");
 			PrintList(list1);
 
@@ -65,7 +65,7 @@ namespace lab_1
 				$" {personToCopy.FirstName} {personToCopy.LastName}");
 			Console.WriteLine("Проверка: удаление из первого списка " +
 				"не удалило его во втором.");
-			
+
 			Console.WriteLine("\nСписок 1 после удаления:");
 			PrintList(list1);
 
@@ -90,9 +90,9 @@ namespace lab_1
 			Person consolePerson = ReadFromConsole();
 
 			Console.WriteLine("\nВы ввели:");
-            PrintPerson(consolePerson);
+			PrintPerson(consolePerson);
 
-            PauseConsole();
+			PauseConsole();
 
 			// 5. Демонстрация генерации случайных людей
 			Console.WriteLine("\n5. Генерация случайных людей:");
@@ -100,12 +100,13 @@ namespace lab_1
 			for (int i = 0; i < 5; i++)
 			{
 				Person randomPerson = Person.GetRandomPerson();
-                PrintPerson(randomPerson);
-            }
+				PrintPerson(randomPerson);
+			}
 
 			PauseConsole();
 
-			Console.WriteLine("\nПрограмма завершена. Нажмите любую клавишу для выхода...");
+			Console.WriteLine("\nПрограмма завершена. " +
+				"Нажмите любую клавишу для выхода...");
 			Console.ReadKey();
 		}
 
@@ -124,75 +125,81 @@ namespace lab_1
 			for (int i = 0; i < list.Count; i++)
 			{
 				Person p = list.GetAt(i);
-                Console.Write($"[{i}] ");
-                PrintPerson(p);
-            }
+				Console.Write($"[{i}] ");
+				PrintPerson(p);
+			}
 		}
 
-        /// <summary>
-        /// Метод для вывода информации об одном человеке
-        /// </summary>
-        /// <param name="person">Объект Person для вывода</param>
-        private static void PrintPerson(Person person)
-        {
-            string genderString = person.Gender == Gender.Male
-                ? "Мужской"
-                : "Женский";
+		/// <summary>
+		/// Метод для вывода информации об одном человеке
+		/// </summary>
+		/// <param name="person">Объект Person для вывода</param>
+		private static void PrintPerson(Person person)
+		{
+			string genderString = person.Gender == Gender.Male
+				? "Мужской"
+				: "Женский";
 
-            Console.WriteLine($"{person.LastName} {person.FirstName}, " +
-                $"Возраст: {person.Age}, Пол: {genderString}");
-        }
+			Console.WriteLine($"{person.LastName} {person.FirstName}, " +
+				$"Возраст: {person.Age}, Пол: {genderString}");
+		}
 
-        /// <summary>
-        /// Читает данные о человеке с клавиатуры
-        /// </summary>
-        /// <returns>Новый объект Person</returns>
-        
+		/// <summary>
+		/// Читает данные о человеке с клавиатуры
+		/// </summary>
+		/// <returns>Новый объект Person</returns>
+
 		private static Person ReadFromConsole()
-        {
-            Person person = new Person();
+		{
+			Person person = new Person();
 
-            // Список действий: что спросить у пользователя и куда сохранить
-            var actionList = new List<Tuple<string, Action<string>>>()
-            {
-                new("Введите имя: ",
-                    input => person.FirstName = input),
-                new("Введите фамилию: ",
-                    input => person.LastName = input),
-                new($"Введите возраст (от {Person.MinAge} " +
-                    $"до {Person.MaxAge}): ",
-                    input =>
-                    {
-                        person.Age = int.Parse(input);
-                    }),
-                new("Введите пол (М - мужской, Ж - женский): ",
-                    input =>
-                    {
-						// Ввод пола через switch-case
+			// Список действий: что спросить у пользователя и куда сохранить
+			var actionList = new List<Tuple<string, Action<string>>>()
+			{
+				new("Введите имя: ",
+					input => person.FirstName = input),
+				new("Введите фамилию: ",
+					input => person.LastName = input),
+				new($"Введите возраст (от {Person.MinAge} " +
+					$"до {Person.MaxAge}): ",
+					input =>
+					{
+						person.Age = int.Parse(input);
+					}),
+				new("Введите пол (М - мужской, Ж - женский): ",
+					input =>
+					{
+						// Ввод пола
                         switch (input?.ToUpper())
-                        {
-							//TODO: {}
+						{
+							//TODO: {}+
                             case "М":
-                                person.Gender = Gender.Male;
-                                break;
-                            case "Ж":
-                                person.Gender = Gender.Female;
-                                break;
-                            default:
-                                throw new ArgumentException(
-                                    "Ошибка: введите 'М' или 'Ж'.");
-                        }
-                    }),
-            };
+							{
+								person.Gender = Gender.Male;
+								break;
+							}
+							case "Ж":
+							{
+								person.Gender = Gender.Female;
+								break;
+							}
+							default:
+							{
+								throw new ArgumentException(
+									"Ошибка: введите 'М' или 'Ж'.");
+							}
+						}
+					}),
+			};
 
-            // Проходим по всем действиям
-            foreach (var action in actionList)
-            {
-                ActionHandler(action.Item1, action.Item2);
-            }
+			// Проходим по всем действиям
+			foreach (var action in actionList)
+			{
+				ActionHandler(action.Item1, action.Item2);
+			}
 
-            return person;
-        }
+			return person;
+		}
 
 		/// <summary>
 		/// Обрабатывает одно действие ввода.
@@ -222,10 +229,10 @@ namespace lab_1
 			}
 		}
 
-        /// <summary>
-        /// Метод ожидания нажатия клавиши
-        /// </summary>
-        private static void PauseConsole()
+		/// <summary>
+		/// Метод ожидания нажатия клавиши
+		/// </summary>
+		private static void PauseConsole()
 		{
 			Console.WriteLine("\nНажмите любую клавишу для продолжения...");
 			Console.ReadKey();

@@ -32,46 +32,46 @@ namespace lab_1.PersonLibrary
 		private const string EnglishPattern =
 			@"^[a-zA-Z]+(?:[\s-][a-zA-Z]+)*$";
 
-        /// <summary>
-        /// Имя человека
-        /// </summary>
-        private string _firstName;
+		/// <summary>
+		/// Имя человека
+		/// </summary>
+		private string _firstName;
 
-        /// <summary>
-        /// Фамилия человека
-        /// </summary>
-        private string _lastName;
+		/// <summary>
+		/// Фамилия человека
+		/// </summary>
+		private string _lastName;
 
-        /// <summary>
-        /// Возраст человека
-        /// </summary>
-        private int _age;
+		/// <summary>
+		/// Возраст человека
+		/// </summary>
+		private int _age;
 
-        /// <summary>
-        /// Пол человека
-        /// </summary>
-        private Gender _gender;
+		/// <summary>
+		/// Пол человека
+		/// </summary>
+		private Gender _gender;
 
 		/// <summary>
 		/// Создание случайных людей
 		/// </summary>
 		private static Random _randomGenerator = new Random();
 
-        /// <summary>
-        /// Создание объекта для заполнения через свойства
-        /// </summary>
-        public Person()
-        {
-        }
+		/// <summary>
+		/// Создание объекта для заполнения через свойства
+		/// </summary>
+		public Person()
+		{
+		}
 
-        /// <summary>
-        /// Создает нового человека с заданными характеристиками
-        /// </summary>
-        /// <param name="firstName">Имя человека</param>
-        /// <param name="lastName">Фамилия человека</param>
-        /// <param name="age">Возраст человека</param>
-        /// <param name="gender">Пол человека</param>
-        public Person(string firstName, string lastName, int age, Gender gender)
+		/// <summary>
+		/// Создает нового человека с заданными характеристиками
+		/// </summary>
+		/// <param name="firstName">Имя человека</param>
+		/// <param name="lastName">Фамилия человека</param>
+		/// <param name="age">Возраст человека</param>
+		/// <param name="gender">Пол человека</param>
+		public Person(string firstName, string lastName, int age, Gender gender)
 		{
 			FirstName = firstName;
 			LastName = lastName;
@@ -117,10 +117,11 @@ namespace lab_1.PersonLibrary
 			{
 				if (value < MinAge || value > MaxAge)
 				{
-                    // Выводим ошибку, если возраст выходит за рамки
-                    throw new ArgumentOutOfRangeException(nameof(value),
-						//TODO: RSDN
-						$"Возраст должен быть в диапазоне от {MinAge} до {MaxAge}.");
+					// Выводим ошибку, если возраст выходит за рамки
+					throw new ArgumentOutOfRangeException(nameof(value),
+						//TODO: RSDN+
+						$"Возраст должен быть в диапазоне " +
+						$"от {MinAge} до {MaxAge}.");
 				}
 				_age = value;
 			}
@@ -171,26 +172,26 @@ namespace lab_1.PersonLibrary
 				: Gender.Female;
 
 			// В зависимости от пола выбираем имя и фамилию
-			string[] names = randomGender == Gender.Male 
-				? maleNames 
+			string[] names = randomGender == Gender.Male
+				? maleNames
 				: femaleNames;
-			string[] surnames = randomGender == Gender.Male 
-				? maleSurnames 
+			string[] surnames = randomGender == Gender.Male
+				? maleSurnames
 				: femaleSurnames;
 
 			// Выбираем случайное имя, фамилию и возраст
 			string randomName = names[
 				_randomGenerator.Next(names.Length)];
-			
+
 			string randomSurname = surnames[
 				_randomGenerator.Next(surnames.Length)];
-			
+
 			int randomAge = _randomGenerator.Next(MinAge, MaxAge);
 
-			return new Person(randomName, randomSurname, 
+			return new Person(randomName, randomSurname,
 				randomAge, randomGender);
 		}
-		
+
 		/// <summary>
 		/// Проверяет строку на символы и регистр
 		/// </summary>

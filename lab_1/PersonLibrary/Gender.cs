@@ -5,13 +5,13 @@
 	/// </summary>
 	public enum Gender
 	{
-        //TODO: XML
+        //TODO: XML+
         /// <summary>
         /// Мужской пол
         /// </summary>
         Male,
 
-		//TODO: XML
+		//TODO: XML+
 		/// <summary>
         /// Женский пол
         /// </summary>

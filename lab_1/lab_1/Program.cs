@@ -136,12 +136,12 @@ namespace lab_1
         private static void PrintPerson(Person person)
         {
             //TODO: RSDN
-            string genderStr = person.Gender == Gender.Male
+            string genderString = person.Gender == Gender.Male
                 ? "Мужской"
                 : "Женский";
 
             Console.WriteLine($"{person.LastName} {person.FirstName}, " +
-                $"Возраст: {person.Age}, Пол: {genderStr}");
+                $"Возраст: {person.Age}, Пол: {genderString}");
         }
 
         /// <summary>
@@ -153,88 +153,77 @@ namespace lab_1
         {
             Person person = new Person();
 
-            //TODO: duplication
+            //TODO: duplication+
 
-            // Ввод имени с проверкой
-            while (true)
+            // Список действий: что спросить у пользователя и куда сохранить
+            var actionList = new List<Tuple<string, Action<string>>>()
             {
-                Console.Write("Введите имя: ");
-                try
-                {
-                    person.FirstName = Console.ReadLine();
-                    break;
-                }
-                catch (ArgumentException exception)
-                {
-                    Console.WriteLine($"Ошибка: {exception.Message}");
-                }
-            }
-
-            // Ввод фамилии с проверкой
-            while (true)
-            {
-                Console.Write("Введите фамилию: ");
-                try
-                {
-                    person.LastName = Console.ReadLine();
-                    break;
-                }
-                catch (ArgumentException exception)
-                {
-                    Console.WriteLine($"Ошибка: {exception.Message}");
-                }
-            }
-
-            // Ввод возраста с проверкой
-            while (true)
-            {
-                Console.Write($"Введите возраст (от {Person.MinAge} " +
-                    $"до {Person.MaxAge}): ");
-                string input = Console.ReadLine();
-
-                if (int.TryParse(input, out int age))
-                {
-                    try
+                new("Введите имя: ",
+                    input => person.FirstName = input),
+                new("Введите фамилию: ",
+                    input => person.LastName = input),
+                new($"Введите возраст (от {Person.MinAge} " +
+                    $"до {Person.MaxAge}): ",
+                    input =>
                     {
-                        person.Age = age;
-                        break;
-                    }
-                    catch (ArgumentOutOfRangeException exception)
+                        person.Age = int.Parse(input);
+                    }),
+                new("Введите пол (М - мужской, Ж - женский): ",
+                    input =>
                     {
-                        Console.WriteLine($"Ошибка: {exception.Message}");
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Ошибка: возраст должен быть числом.");
-                }
-            }
+                        //TODO: switch-case+
+						// Ввод пола через switch-case
+                        switch (input?.ToUpper())
+                        {
+                            case "М":
+                                person.Gender = Gender.Male;
+                                break;
+                            case "Ж":
+                                person.Gender = Gender.Female;
+                                break;
+                            default:
+                                throw new ArgumentException(
+                                    "Ошибка: введите 'М' или 'Ж'.");
+                        }
+                    }),
+            };
 
-            // Ввод пола
-            while (true)
+            // Проходим по всем действиям
+            foreach (var action in actionList)
             {
-                Console.Write("Введите пол (М - мужской, Ж - женский): ");
-                string input = Console.ReadLine()?.ToUpper();
-
-                //TODO: switch-case
-                if (input == "М")
-                {
-                    person.Gender = Gender.Male;
-                    break;
-                }
-                else if (input == "Ж")
-                {
-                    person.Gender = Gender.Female;
-                    break;
-                }
-                else
-                {
-                    Console.WriteLine("Ошибка: введите 'М' или 'Ж'.");
-                }
+                ActionHandler(action.Item1, action.Item2);
             }
 
             return person;
         }
+
+		/// <summary>
+		/// Обрабатывает одно действие ввода.
+		/// Выполняет действие и повторяет запрос при ошибке.
+		/// </summary>
+		/// <param name="message">Приглашение к вводу</param>
+		/// <param name="action">Действие, выполняемое над введенной строкой</param>
+		private static void ActionHandler(string message, Action<string> action)
+		{
+			while (true)
+			{
+				try
+				{
+					Console.Write(message);
+					string input = Console.ReadLine() ?? string.Empty;
+					action(input);
+					break;
+				}
+				catch (FormatException)
+				{
+					Console.WriteLine("Ошибка: возраст должен быть числом.");
+				}
+				catch (ArgumentException exception)
+				{
+					Console.WriteLine($"Ошибка: {exception.Message}");
+				}
+			}
+		}
 
         /// <summary>
         /// Метод ожидания нажатия клавиши

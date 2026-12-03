@@ -32,7 +32,7 @@ namespace lab_1.PersonLibrary
 		private const string EnglishPattern =
 			@"^[a-zA-Z]+(?:[\s-][a-zA-Z]+)*$";
 
-        //TODO: XML
+        //TODO: XML+
         /// <summary>
         /// Имя человека
         /// </summary>

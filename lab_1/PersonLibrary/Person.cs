@@ -32,11 +32,26 @@ namespace lab_1.PersonLibrary
 		private const string EnglishPattern =
 			@"^[a-zA-Z]+(?:[\s-][a-zA-Z]+)*$";
 
-		//TODO: XML
-		private string _firstName;
-		private string _lastName;
-		private int _age;
-		private Gender _gender;
+        //TODO: XML
+        /// <summary>
+        /// Имя человека
+        /// </summary>
+        private string _firstName;
+
+        /// <summary>
+        /// Фамилия человека
+        /// </summary>
+        private string _lastName;
+
+        /// <summary>
+        /// Возраст человека
+        /// </summary>
+        private int _age;
+
+        /// <summary>
+        /// Пол человека
+        /// </summary>
+        private Gender _gender;
 
 		/// <summary>
 		/// Создание случайных людей
@@ -103,7 +118,8 @@ namespace lab_1.PersonLibrary
 			{
 				if (value < MinAge || value > MaxAge)
 				{
-					throw new ArgumentOutOfRangeException(nameof(value),
+                    // Выводим ошибку, если возраст выходит за рамки
+                    throw new ArgumentOutOfRangeException(nameof(value),
 						//TODO: XML
 						$"Возраст должен быть в диапазоне от {MinAge} до {MaxAge}.");
 				}

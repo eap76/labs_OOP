@@ -1,5 +1,4 @@
-﻿using System;
-using lab_1.PersonLibrary;
+﻿using lab_1.PersonLibrary;
 
 namespace lab_1
 {

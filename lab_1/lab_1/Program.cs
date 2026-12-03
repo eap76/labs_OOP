@@ -136,6 +136,7 @@ namespace lab_1
         /// <param name="person">Объект Person для вывода</param>
         private static void PrintPerson(Person person)
         {
+            //TODO: RSDN
             string genderStr = person.Gender == Gender.Male
                 ? "Мужской"
                 : "Женский";
@@ -152,6 +153,8 @@ namespace lab_1
 		private static Person ReadFromConsole()
         {
             Person person = new Person();
+
+            //TODO: duplication
 
             // Ввод имени с проверкой
             while (true)
@@ -214,6 +217,7 @@ namespace lab_1
                 Console.Write("Введите пол (М - мужской, Ж - женский): ");
                 string input = Console.ReadLine()?.ToUpper();
 
+                //TODO: switch-case
                 if (input == "М")
                 {
                     person.Gender = Gender.Male;

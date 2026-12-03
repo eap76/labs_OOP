@@ -32,6 +32,7 @@ namespace lab_1.PersonLibrary
 		private const string EnglishPattern =
 			@"^[a-zA-Z]+(?:[\s-][a-zA-Z]+)*$";
 
+		//TODO: XML
 		private string _firstName;
 		private string _lastName;
 		private int _age;
@@ -103,6 +104,7 @@ namespace lab_1.PersonLibrary
 				if (value < MinAge || value > MaxAge)
 				{
 					throw new ArgumentOutOfRangeException(nameof(value),
+						//TODO: XML
 						$"Возраст должен быть в диапазоне от {MinAge} до {MaxAge}.");
 				}
 				_age = value;

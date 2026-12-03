@@ -88,12 +88,12 @@ namespace lab_1
 			// 4. Демонстрация ввода и вывода
 			Console.WriteLine("\n4. Демонстрация ввода с клавиатуры");
 
-			Person consolePerson = Person.ReadFromConsole();
+			Person consolePerson = ReadFromConsole();
 
 			Console.WriteLine("\nВы ввели:");
-			consolePerson.PrintToConsole();
+            PrintPerson(consolePerson);
 
-			PauseConsole();
+            PauseConsole();
 
 			// 5. Демонстрация генерации случайных людей
 			Console.WriteLine("\n5. Генерация случайных людей:");
@@ -101,8 +101,8 @@ namespace lab_1
 			for (int i = 0; i < 5; i++)
 			{
 				Person randomPerson = Person.GetRandomPerson();
-				randomPerson.PrintToConsole();
-			}
+                PrintPerson(randomPerson);
+            }
 
 			PauseConsole();
 
@@ -125,17 +125,118 @@ namespace lab_1
 			for (int i = 0; i < list.Count; i++)
 			{
 				Person p = list.GetAt(i);
-				string genderStr = p.Gender == Gender.Male ? "Мужской" : "Женский";
-
-				Console.WriteLine($"[{i}] {p.LastName} {p.FirstName}, " +
-					$"Возраст: {p.Age}, Пол: {genderStr}");
-			}
+                Console.Write($"[{i}] ");
+                PrintPerson(p);
+            }
 		}
 
-		/// <summary>
-		/// Метод ожидания нажатия клавиши
-		/// </summary>
-		private static void PauseConsole()
+        /// <summary>
+        /// Метод для вывода информации об одном человеке
+        /// </summary>
+        /// <param name="person">Объект Person для вывода</param>
+        private static void PrintPerson(Person person)
+        {
+            string genderStr = person.Gender == Gender.Male
+                ? "Мужской"
+                : "Женский";
+
+            Console.WriteLine($"{person.LastName} {person.FirstName}, " +
+                $"Возраст: {person.Age}, Пол: {genderStr}");
+        }
+
+        /// <summary>
+        /// Читает данные о человеке с клавиатуры
+        /// </summary>
+        /// <returns>Новый объект Person</returns>
+        
+		private static Person ReadFromConsole()
+        {
+            Person person = new Person();
+
+            // Ввод имени с проверкой
+            while (true)
+            {
+                Console.Write("Введите имя: ");
+                try
+                {
+                    person.FirstName = Console.ReadLine();
+                    break;
+                }
+                catch (ArgumentException exception)
+                {
+                    Console.WriteLine($"Ошибка: {exception.Message}");
+                }
+            }
+
+            // Ввод фамилии с проверкой
+            while (true)
+            {
+                Console.Write("Введите фамилию: ");
+                try
+                {
+                    person.LastName = Console.ReadLine();
+                    break;
+                }
+                catch (ArgumentException exception)
+                {
+                    Console.WriteLine($"Ошибка: {exception.Message}");
+                }
+            }
+
+            // Ввод возраста с проверкой
+            while (true)
+            {
+                Console.Write($"Введите возраст (от {Person.MinAge} " +
+                    $"до {Person.MaxAge}): ");
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out int age))
+                {
+                    try
+                    {
+                        person.Age = age;
+                        break;
+                    }
+                    catch (ArgumentOutOfRangeException exception)
+                    {
+                        Console.WriteLine($"Ошибка: {exception.Message}");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Ошибка: возраст должен быть числом.");
+                }
+            }
+
+            // Ввод пола
+            while (true)
+            {
+                Console.Write("Введите пол (М - мужской, Ж - женский): ");
+                string input = Console.ReadLine()?.ToUpper();
+
+                if (input == "М")
+                {
+                    person.Gender = Gender.Male;
+                    break;
+                }
+                else if (input == "Ж")
+                {
+                    person.Gender = Gender.Female;
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Ошибка: введите 'М' или 'Ж'.");
+                }
+            }
+
+            return person;
+        }
+
+        /// <summary>
+        /// Метод ожидания нажатия клавиши
+        /// </summary>
+        private static void PauseConsole()
 		{
 			Console.WriteLine("\nНажмите любую клавишу для продолжения...");
 			Console.ReadKey();

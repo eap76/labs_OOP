@@ -38,25 +38,25 @@ namespace lab_1.PersonLibrary
 		private Gender _gender;
 
 		/// <summary>
-		/// Создание объекта для заполнения через свойства
-		/// </summary>
-		public Person()
-		{
-		}
-
-		/// <summary>
 		/// Создание случайных людей
 		/// </summary>
 		private static Random _randomGenerator = new Random();
 
-		/// <summary>
-		/// Создает нового человека с заданными характеристиками
-		/// </summary>
-		/// <param name="firstName">Имя человека</param>
-		/// <param name="lastName">Фамилия человека</param>
-		/// <param name="age">Возраст человека</param>
-		/// <param name="gender">Пол человека</param>
-		public Person(string firstName, string lastName, int age, Gender gender)
+        /// <summary>
+        /// Создание объекта для заполнения через свойства
+        /// </summary>
+        public Person()
+        {
+        }
+
+        /// <summary>
+        /// Создает нового человека с заданными характеристиками
+        /// </summary>
+        /// <param name="firstName">Имя человека</param>
+        /// <param name="lastName">Фамилия человека</param>
+        /// <param name="age">Возраст человека</param>
+        /// <param name="gender">Пол человека</param>
+        public Person(string firstName, string lastName, int age, Gender gender)
 		{
 			FirstName = firstName;
 			LastName = lastName;
@@ -116,105 +116,6 @@ namespace lab_1.PersonLibrary
 		{
 			get { return _gender; }
 			set { _gender = value; }
-		}
-
-		/// <summary>
-		/// Читает данные о человеке с клавиатуры и создает нового человека
-		/// </summary>
-		/// <returns>Новый объект</returns>
-		public static Person ReadFromConsole()
-		{
-			Person person = new Person();
-
-			// Ввод имени с проверкой
-			while (true)
-			{
-				Console.Write("Введите имя: ");
-				try
-				{
-					person.FirstName = Console.ReadLine();
-					break;
-				}
-				catch (ArgumentException exception)
-				{
-					Console.WriteLine($"Ошибка: {exception.Message}");
-				}
-			}
-
-			// Ввод фамилии с проверкой
-			while (true)
-			{
-				Console.Write("Введите фамилию: ");
-				try
-				{
-					person.LastName = Console.ReadLine();
-					break;
-				}
-				catch (ArgumentException exception)
-				{
-					Console.WriteLine($"Ошибка: {exception.Message}");
-				}
-			}
-
-			// Ввод возраста с проверкой
-			while (true)
-			{
-				Console.Write($"Введите возраст (от {MinAge} до {MaxAge}): ");
-				string input = Console.ReadLine();
-
-				// Защита от ввода букв
-				if (int.TryParse(input, out int age))
-				{
-					try
-					{
-						person.Age = age;
-						break;
-					}
-					catch (ArgumentOutOfRangeException exception)
-					{
-						// Защита от отрицательного или слишком большого возраста
-						Console.WriteLine($"Ошибка: {exception.Message}");
-					}
-				}
-				else
-				{
-					Console.WriteLine("Ошибка: возраст должен быть числом.");
-				}
-			}
-
-			// Ввод пола
-			while (true)
-			{
-				Console.Write("Введите пол (М - мужской, Ж - женский): ");
-				string input = Console.ReadLine()?.ToUpper();
-
-				if (input == "М")
-				{
-					person.Gender = Gender.Male;
-					break;
-				}
-				else if (input == "Ж")
-				{
-					person.Gender = Gender.Female;
-					break;
-				}
-				else
-				{
-					Console.WriteLine("Ошибка: введите 'М' или 'Ж'.");
-				}
-			}
-
-			return person;
-		}
-
-		/// <summary>
-		/// Выводит данные о человеке на экран.
-		/// </summary>
-		public void PrintToConsole()
-		{
-			string genderStr = _gender == Gender.Male ? "Мужской" : "Женский";
-			Console.WriteLine($"{_lastName} {_firstName}, " +
-				$"Возраст: {_age}, Пол: {genderStr}");
 		}
 
 		/// <summary>

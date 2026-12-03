@@ -135,7 +135,6 @@ namespace lab_1
         /// <param name="person">Объект Person для вывода</param>
         private static void PrintPerson(Person person)
         {
-            //TODO: RSDN
             string genderString = person.Gender == Gender.Male
                 ? "Мужской"
                 : "Женский";
@@ -153,8 +152,6 @@ namespace lab_1
         {
             Person person = new Person();
 
-            //TODO: duplication+
-
             // Список действий: что спросить у пользователя и куда сохранить
             var actionList = new List<Tuple<string, Action<string>>>()
             {
@@ -171,10 +168,10 @@ namespace lab_1
                 new("Введите пол (М - мужской, Ж - женский): ",
                     input =>
                     {
-                        //TODO: switch-case+
 						// Ввод пола через switch-case
                         switch (input?.ToUpper())
                         {
+							//TODO: {}
                             case "М":
                                 person.Gender = Gender.Male;
                                 break;

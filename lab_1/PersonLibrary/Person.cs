@@ -32,7 +32,6 @@ namespace lab_1.PersonLibrary
 		private const string EnglishPattern =
 			@"^[a-zA-Z]+(?:[\s-][a-zA-Z]+)*$";
 
-        //TODO: XML+
         /// <summary>
         /// Имя человека
         /// </summary>
@@ -120,7 +119,7 @@ namespace lab_1.PersonLibrary
 				{
                     // Выводим ошибку, если возраст выходит за рамки
                     throw new ArgumentOutOfRangeException(nameof(value),
-						//TODO: XML
+						//TODO: RSDN
 						$"Возраст должен быть в диапазоне от {MinAge} до {MaxAge}.");
 				}
 				_age = value;

@@ -172,7 +172,6 @@ namespace lab_1
 						// Ввод пола
                         switch (input?.ToUpper())
 						{
-							//TODO: {}+
                             case "М":
 							{
 								person.Gender = Gender.Male;
